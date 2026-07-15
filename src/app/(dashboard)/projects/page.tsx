@@ -31,12 +31,12 @@ export default function ProjectsList() {
           <table className="w-full text-right text-sm">
             <thead className="bg-gray-50/50 border-b border-gray-100 text-gray-500">
               <tr>
-                <th className="py-4 px-6 font-medium">صورة المشروع</th>
-                <th className="py-4 px-6 font-medium w-48">نسبة الإنجاز</th>
-                <th className="py-4 px-6 font-medium text-center">المتبقي</th>
-                <th className="py-4 px-6 font-medium">آخر تحديث</th>
-                <th className="py-4 px-6 font-medium">الحالة</th>
                 <th className="py-4 px-6 font-medium">المشروع</th>
+                <th className="py-4 px-6 font-medium">الحالة</th>
+                <th className="py-4 px-6 font-medium">آخر تحديث</th>
+                <th className="py-4 px-6 font-medium text-center">المتبقي</th>
+                <th className="py-4 px-6 font-medium w-48">نسبة الإنجاز</th>
+                <th className="py-4 px-6 font-medium">صورة المشروع</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -99,11 +99,21 @@ function ProjectListRow({ name, progress, remaining, date, status }: { name: str
   return (
     <tr className="hover:bg-gray-50/50 transition-colors cursor-pointer" onClick={() => router.push(`/projects/1`)}>
       <td className="py-4 px-6">
-        <div className="w-12 h-12 rounded-lg bg-gray-50 border border-gray-100 flex flex-col items-center justify-center text-[10px] text-gray-400">
-          <ImageIcon className="w-4 h-4 mb-0.5 opacity-50" />
-          لا توجد
+        <div className="font-bold text-gray-900 mb-1">{name}</div>
+        <div className="flex items-center gap-1 text-xs text-gray-400">
+          <MapPin className="w-3.5 h-3.5" />
+          موقع المشروع
         </div>
       </td>
+      <td className="py-4 px-6">
+        <span className="px-3 py-1 rounded-full text-xs font-bold bg-green-50 text-green-600 border border-green-100">
+          {status}
+        </span>
+      </td>
+      <td className="py-4 px-6 text-sm text-gray-500" dir="ltr">
+        {date}
+      </td>
+      <td className="py-4 px-6 text-center text-gray-500 text-sm font-medium">{remaining}</td>
       <td className="py-4 px-6">
         <div className="flex items-center gap-3">
           <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
@@ -112,20 +122,10 @@ function ProjectListRow({ name, progress, remaining, date, status }: { name: str
           <span className="text-xs font-bold text-gray-700 w-8">{progress}%</span>
         </div>
       </td>
-      <td className="py-4 px-6 text-center text-gray-500 text-sm font-medium">{remaining}</td>
-      <td className="py-4 px-6 text-sm text-gray-500" dir="ltr">
-        {date}
-      </td>
       <td className="py-4 px-6">
-        <span className="px-3 py-1 rounded-full text-xs font-bold bg-green-50 text-green-600 border border-green-100">
-          {status}
-        </span>
-      </td>
-      <td className="py-4 px-6">
-        <div className="font-bold text-gray-900 mb-1">{name}</div>
-        <div className="flex items-center gap-1 text-xs text-gray-400">
-          <MapPin className="w-3.5 h-3.5" />
-          موقع المشروع
+        <div className="w-12 h-12 rounded-lg bg-gray-50 border border-gray-100 flex flex-col items-center justify-center text-[10px] text-gray-400">
+          <ImageIcon className="w-4 h-4 mb-0.5 opacity-50" />
+          لا توجد
         </div>
       </td>
     </tr>
