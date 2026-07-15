@@ -1,5 +1,8 @@
+"use client";
+
 import { Plus, MapPin, Image as ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
 
 export default function ProjectsList() {
   return (
@@ -92,8 +95,9 @@ export default function ProjectsList() {
 }
 
 function ProjectListRow({ name, progress, remaining, date, status }: { name: string, progress: number, remaining: string, date: string, status: string }) {
+  const router = useRouter();
   return (
-    <tr className="hover:bg-gray-50/50 transition-colors cursor-pointer" onClick={() => window.location.href = `/projects/1`}>
+    <tr className="hover:bg-gray-50/50 transition-colors cursor-pointer" onClick={() => router.push(`/projects/1`)}>
       <td className="py-4 px-6">
         <div className="w-12 h-12 rounded-lg bg-gray-50 border border-gray-100 flex flex-col items-center justify-center text-[10px] text-gray-400">
           <ImageIcon className="w-4 h-4 mb-0.5 opacity-50" />
